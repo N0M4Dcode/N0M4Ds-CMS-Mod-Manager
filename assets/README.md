@@ -5,6 +5,8 @@
 - `promotional/cms-mod-manager.png`
 - `promotional/lighting-tools-mod.png`
 
+The author's existing root-level `ModManager.png` is retained as a compatibility copy. The README uses the organised `assets/promotional` path while preserving the author's centred banner layout.
+
 Separate matching landscape banners, generated with the built-in image generation tool from the actual rack-editor and cable-trail reference captures. Each is 1672 × 941 pixels (a 16:9 composition rounded to whole pixels), with the requested project title and Cable Management Simulator subtitle. Both visibly say **PROMOTIONAL ART · NOT A GAMEPLAY SCREENSHOT**. They are illustrative key art; they do not depict a genuine interface or prove runtime appearance.
 
 The full generation prompts are recorded in `publishing/IMAGE-PROMPTS.md`. No extracted game textures or models are included.
