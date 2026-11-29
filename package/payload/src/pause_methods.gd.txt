@@ -30,7 +30,7 @@ func _n0m4d_open() -> void:
 	var form := SettingsSheet.new()
 	_n0m4d_settings = form
 	var scroll := SettingsSheet.scroll_well(_n0m4d_form, form)
-	form.title_text = "N0M4D's LED Cables Mod"
+	form.title_text = "N0M4D's Lighting Tools Mod"
 	form.begin("CABLE EMISSION", "LIVE CONTROLS")
 	var config: Dictionary = loader.CableAPI.settings(cable) if is_instance_valid(cable) else loader.defaults.duplicate()
 	var toggle := form.add_switch("Cable emission", "Hold a cable or pause during a pull." if not is_instance_valid(cable) else "")

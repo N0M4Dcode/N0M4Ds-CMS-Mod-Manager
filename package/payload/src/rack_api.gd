@@ -81,12 +81,12 @@ static func sample(config: Dictionary, along: float, seconds: float) -> Color:
 			tint = b * 0.03 + a * pow(maxf(0.0, 1.0 - distance * 8.0), 2.0)
 		6: tint = a.lerp(b, 0.5 + 0.5 * sin(TAU * phase * 0.15))
 		7:
-			var forward := pow(maxf(0.0, 1.0 - fposmod(along - phase * 0.25, 1.0) * 8.0), 2.0)
-			var backward := pow(maxf(0.0, 1.0 - fposmod(-along - phase * 0.25, 1.0) * 8.0), 2.0)
-			var left_index := posmod(int(floorf(-along - phase * 0.25)), int(ceilf(palette.size() / 2.0))) * 2
-			var right_index := posmod(int(floorf(along - phase * 0.25)), maxi(1, palette.size() / 2)) * 2 + 1
+			var forward := pow(maxf(0.0, 1.0 - fposmod(phase * 0.25 - along, 1.0) * 8.0), 2.0)
+			var backward := pow(maxf(0.0, 1.0 - fposmod(along + phase * 0.25, 1.0) * 8.0), 2.0)
+			var left_index := posmod(int(ceilf(-along - phase * 0.25)), int(ceilf(palette.size() / 2.0))) * 2
+			var right_index := posmod(int(ceilf(along - phase * 0.25)), maxi(1, palette.size() / 2)) * 2 + 1
 			tint = Color.html(palette[left_index]) * backward + Color.html(palette[right_index % palette.size()]) * forward
-		8: tint = a * pow(maxf(0.0, 1.0 - fposmod(along * 3.0 - phase, 1.0) * 6.0), 2.0)
+		8: tint = Color.html(palette[posmod(int(ceilf(along * 3.0 - phase)), palette.size())]) * pow(maxf(0.0, 1.0 - fposmod(phase - along * 3.0, 1.0) * 6.0), 2.0)
 		9: tint = a if posmod(int(along * 8.0) + int(phase * 2.0), 2) == 0 else b
 		10:
 			var noise := fposmod(sin(floorf(along * 20.0) * 127.1 + floorf(phase * 5.0) * 311.7) * 43758.5453, 1.0)

@@ -1,4 +1,17 @@
-# Release verification — 0.3.0-alpha
+# Release verification — 0.3.1-alpha
+
+## 0.3.1-alpha update
+
+- **124 graphical assertions passed, 0 failed**, including rendered left/right head and tail orientation, head travel over time, rack directional fade checks, and the native pause editor's new name. The existing 117 checks still pass.
+- Extracted the 0.3.1 Steam ZIP and installed it over the disposable supported-game fixture. The new installer completed successfully, and the resulting game passed the 124-check graphical run. Subsequent package edits were documentation/media only; installer and gameplay payload hashes are checked against that tested extraction.
+- Corrected cable Chase/Data packets/Bidirectional data and related rack directional fades. The former fade was on the forward side of the moving head; it now trails behind. Palette selection uses the matching packet head index.
+- UI branding changes only beyond that narrow rendering fix: **N0M4D's Lighting Tools Mod**. Stable mod ID `n0m4d-led-cables`, API 1, save keys and Steam build 26908361 remain unchanged.
+- The manager/Steam architecture is unchanged. No Steam-manager patch, executable replacement or live save redirection has been introduced.
+- Two promotional banners are explicitly labelled illustrative art. Actual UI/render captures and the existing YouTube showcase are separately labelled; the video predates the correction.
+
+The historical 0.3.0 checks below remain useful evidence, but did not test fade orientation. Six new checks address that gap; the seventh checks the new menu branding.
+
+## Historical 0.3.0-alpha verification
 
 Tested 29 November 2026 on Windows, Godot 4.7.1, NVIDIA RTX 4060 Ti / Vulkan Forward+.
 

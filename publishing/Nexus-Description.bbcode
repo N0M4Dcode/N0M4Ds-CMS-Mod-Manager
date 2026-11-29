@@ -1,9 +1,13 @@
 [size=6][b]N0M4D's CMS Mod Manager[/b][/size]
-[size=4]With N0M4D's LED Cables Mod[/size]
+[size=4]With N0M4D's Lighting Tools Mod[/size]
 
 Manage mods from the main menu and give your cables and racks their own lighting style. Install into Cable Management Simulator's Steam folder, then launch normally with [b]Steam Play[/b]. No separate launcher is required.
 
-[b]0.3.0-alpha | Windows x64 | Steam build 26908361 only[/b]
+[b]0.3.1-alpha | Windows x64 | Steam build 26908361 only[/b]
+
+[b]New in 0.3.1:[/b] Corrected the reversed trail fade: each bright packet head now leads, with its fading tail behind it. The lighting feature is now called N0M4D's Lighting Tools Mod; existing mod IDs and saved settings are unchanged.
+
+[b]Bundled mod:[/b] Lighting Tools is included in the manager installer and still depends on its patched PCK. The small n0m4d-led-cables folder alone is not a standalone lighting installation.
 
 [size=5][b]Features[/b][/size]
 [list]
@@ -29,7 +33,7 @@ Manage mods from the main menu and give your cables and racks their own lighting
 Windows PowerShell is required. The installer downloads a pinned, hash-checked official GDRE Tools release and creates the patch from your own installed game. No Godot editor or Node.js is required. Vortex deployment is not implemented.
 
 [size=5][b]Using the lighting editor[/b][/size]
-For a held cable, press Esc and open the LED Cables Mod, then [b]Cable colours & animation[/b]. For connected cables, select with Shift + middle-click/F6 and press F7. Group edits are applied with [b]Apply to selected cables[/b]. Ordinary middle mouse keeps its game behaviour.
+For a held cable, press Esc and open the Lighting Tools Mod, then [b]Cable colours & animation[/b]. For connected cables, select with Shift + middle-click/F6 and press F7. Group edits are applied with [b]Apply to selected cables[/b]. Ordinary middle mouse keeps its game behaviour.
 
 Turn steady emission off and animated lighting on for trails over an unlit cable. [b]Next-cut colours & animation[/b] controls future cables separately. Rack controls appear through the native rack LED customisation entry; the normal upgrade is still required.
 
@@ -44,9 +48,11 @@ Uninstall with [b]N0M4D-Uninstall.cmd[/b] in the game folder. Saves, mod folders
 This is an exact-build alpha. Trails are cosmetic simulated traffic. Bloom is scene-wide, not per-cable light casting. No arbitrary animation timeline, automatic client classification, or general mod conflict resolver is included. Other PCK-replacing mods require compatibility work. Mods run trusted code. Strobe is optional and produces flashing light.
 
 [size=5][b]Links[/b][/size]
-[url=__GITHUB_REPO_URL__]GitHub repository[/url]
-[url=__GITHUB_RELEASES_URL__]Releases[/url]
-[url=__GITHUB_WIKI_URL__]Installation and mod-development wiki[/url]
+[url=https://youtu.be/8BlipIV8eu0]Existing lighting showcase video[/url]
+[url=https://github.com/N0M4Dcode/N0M4Ds-CMS-Mod-Manager/wiki/N0M4D%27s-Lighting-Tools-Mod]Lighting Tools Mod guide and screenshots[/url]
+[url=https://github.com/N0M4Dcode/N0M4Ds-CMS-Mod-Manager]GitHub repository[/url]
+[url=https://github.com/N0M4Dcode/N0M4Ds-CMS-Mod-Manager/releases]Releases[/url]
+[url=https://github.com/N0M4Dcode/N0M4Ds-CMS-Mod-Manager/wiki]Installation and mod-development wiki[/url]
 
 [size=5][b]Permissions and credits[/b][/size]
 All rights reserved. Source visible; reuse, repackaging and redistribution require permission except as expressly allowed by the included licence. Independent mods and the example-template exception are documented in the licence.

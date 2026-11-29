@@ -23,7 +23,7 @@ func setup(native_view: Node, loader: Node) -> void:
 	add_child(root)
 	form = SettingsSheet.new()
 	var scroll := SettingsSheet.scroll_well(root, form)
-	form.begin("RACK %d · CUSTOM LEDs" % rack.rack_index, "N0M4D's LED Cables Mod")
+	form.begin("RACK %d · CUSTOM LEDs" % rack.rack_index, "N0M4D's Lighting Tools Mod")
 	var unlocked: bool = RackLeds.unlocked()
 	var toggle := form.add_switch("Custom LEDs", "" if unlocked else "Purchase the rack LED upgrade first.")
 	toggle.disabled = not unlocked

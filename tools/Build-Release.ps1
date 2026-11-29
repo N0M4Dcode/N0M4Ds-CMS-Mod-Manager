@@ -12,9 +12,9 @@ if ($recipe.file -contains 'scripts/core/steam_manager.gd') { throw 'Steam manag
 New-Item -ItemType Directory -Force -Path $Destination | Out-Null
 Copy-Item -LiteralPath (Join-Path $root 'LICENSE.txt') -Destination (Join-Path $root 'package/LICENSE.txt') -Force
 $files=@{
-    'N0M4D-CMS-Mod-Manager-0.3.0-alpha-Steam.zip' = (Join-Path $root 'package/*')
-    'N0M4D-CMS-Mod-Manager-0.3.0-alpha-GitHub.zip' = (Join-Path $root '*')
-    'N0M4D-CMS-Mod-Manager-0.3.0-alpha-Wiki.zip' = (Join-Path $root 'wiki/*')
+    'N0M4D-CMS-Mod-Manager-0.3.1-alpha-Steam.zip' = @('Install.cmd','Install.ps1','Uninstall.cmd','Uninstall.ps1','README.txt','LICENSE.txt','docs','mods','payload' | ForEach-Object { Join-Path (Join-Path $root 'package') $_ })
+    'N0M4D-CMS-Mod-Manager-0.3.1-alpha-GitHub.zip' = @('README.md','LICENSE.txt','TESTING.md','THIRD-PARTY.md','CHANGELOG.md','assets','examples','package','publishing','tests','tools','wiki' | ForEach-Object { Join-Path $root $_ })
+    'N0M4D-CMS-Mod-Manager-0.3.1-alpha-Wiki.zip' = (Join-Path $root 'wiki/*')
 }
 $checks=@()
 foreach ($name in ($files.Keys | Sort-Object)) {

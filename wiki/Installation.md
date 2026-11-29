@@ -10,7 +10,7 @@
 ## Normal installation
 
 1. Close Cable Management Simulator.
-2. Download and extract the complete **N0M4D-CMS-Mod-Manager-0.3.0-alpha-Steam.zip**. Do not run scripts from inside the ZIP viewer.
+2. Download and extract the complete **N0M4D-CMS-Mod-Manager-0.3.1-alpha-Steam.zip**. Do not run scripts from inside the ZIP viewer.
 3. Run **Install.cmd**. It automatically searches Steam library folders. If asked, find the game folder through **Steam → Manage → Browse local files**.
 4. Wait for the success message. If access is denied, use **Run as administrator** on Install.cmd; protected Steam folders may require it.
 5. Click **Play in Steam**. The main menu now includes **N0M4D's CMS Mod Manager**.

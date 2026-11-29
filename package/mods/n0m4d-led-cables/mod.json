@@ -1,7 +1,7 @@
 {
   "id": "n0m4d-led-cables",
-  "name": "N0M4D's LED Cables Mod",
-  "version": "0.3.0-alpha",
+  "name": "N0M4D's Lighting Tools Mod",
+  "version": "0.3.1-alpha",
   "api": 1,
   "game_build": "26908361",
   "enabled": true,

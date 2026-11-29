@@ -2,7 +2,7 @@
 
 ## Edit one existing cable
 
-Disconnect and hold one end, press **Esc**, and open **N0M4D's LED Cables Mod → Cable colours & animation**. Changes apply to that cable. Reconnect it when finished. Alternatively select the connected cable with Shift + middle-click and use F7.
+Disconnect and hold one end, press **Esc**, and open **N0M4D MODS → Cable colours & animation**. Changes apply to that cable. Reconnect it when finished. Alternatively select the connected cable with Shift + middle-click and use F7.
 
 ## Edit several cables for a client
 

@@ -1,5 +1,5 @@
-N0M4D's CMS Mod Manager + N0M4D's LED Cables Mod
-0.3.0-alpha - STEAM EDITION - Windows x64
+N0M4D's CMS Mod Manager + N0M4D's Lighting Tools Mod
+0.3.1-alpha - STEAM EDITION - Windows x64
 
 INSTALL ONCE, PLAY THROUGH STEAM
 1. Close Cable Management Simulator.
@@ -16,7 +16,7 @@ The original executable, Steam DLLs, Steam manager and save location are preserv
 CONTROLS
 Shift + middle-click / F6: select or deselect the cable you aim at.
 F7: open the group lighting editor, then Apply to selected cables.
-Held cable: Esc > LED Cables Mod > Cable colours & animation.
+Held cable: Esc > Lighting Tools Mod > Cable colours & animation.
 Next-cut colours & animation: defaults for future cables.
 Rack customisation > LEDs: rack effects (native upgrade required).
 + Add colour: numbered palette entries, maximum 16, with removable colours.

@@ -28,7 +28,7 @@ func setup(loader: Node, target: Node, next_cuts: bool, selected: bool = false) 
 	add_child(root)
 	form = SettingsSheet.new()
 	var scroll := SettingsSheet.scroll_well(root, form)
-	form.title_text = "N0M4D's LED Cables Mod"
+	form.title_text = "N0M4D's Lighting Tools Mod"
 	form.begin("NEXT-CUT LIGHTING" if for_cuts else "CABLE COLOURS & ANIMATION", "Hold a cable to edit it" if not for_cuts and not is_instance_valid(cable) else "Independent jacket, emission and trails")
 	_switch("Custom jacket colour", "jacket_override")
 	_colour("Jacket colour (no glow)", "jacket_colour")

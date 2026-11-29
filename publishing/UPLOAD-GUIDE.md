@@ -1,6 +1,6 @@
 # GitHub and Nexus upload guide
 
-Nothing in this kit publishes automatically. Fill the URL placeholders after creating your pages. No repository or Nexus URL has been invented.
+Repository and wiki URLs are filled for N0M4Dcode/N0M4Ds-CMS-Mod-Manager. The Nexus listing URL is not yet known. Publishing scripts do not automatically publish a release. Review the current verification record before uploading packages.
 
 ## URL placeholders
 
@@ -8,10 +8,10 @@ Edit `publishing/URLS.json` with full URLs. Run `tools/Fill-Publishing-Links.ps1
 
 ## GitHub repository
 
-1. Create a repository named, for example, `N0M4D-CMS-Mod-Manager`. Use description: **Steam-folder mod manager and custom cable/rack lighting for Cable Management Simulator.**
+1. Use the existing repository: https://github.com/N0M4Dcode/N0M4Ds-CMS-Mod-Manager. Description: **Steam-folder mod manager and custom cable/rack lighting for Cable Management Simulator.**
 2. Upload the contents of the repository archive, including README.md, LICENSE.txt, package, examples, tests, tools, wiki and publishing. Do not upload the private development workspace or any locally patched PCK.
 3. Use **All rights reserved** as provided; do not select an open-source licence template.
-4. Create a prerelease tag `v0.3.0-alpha`. Paste the filled GitHub-Release.md. Attach the Steam installer ZIP and SHA256SUMS.txt. Optionally attach the wiki ZIP; source is already available from the repository.
+4. Create a prerelease tag `v0.3.1-alpha`. Paste the filled GitHub-Release.md. Attach the Steam installer ZIP and SHA256SUMS.txt. Optionally attach the wiki ZIP; source is already available from the repository.
 5. Mark it **pre-release**. Review TESTING.md, particularly the outstanding live Steam service checks, before deciding whether to open a public alpha.
 
 Suggested topics: `cable-management-simulator`, `godot`, `mod-manager`, `modding`, `gdscript`.

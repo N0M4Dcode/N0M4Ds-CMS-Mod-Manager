@@ -67,6 +67,7 @@ func run() -> void:
 	add_child(pause)
 	check(pause.sheet().rows().size() == 7, "native pause menu contains mod row")
 	pause._n0m4d_open()
+	check(pause._n0m4d_settings.title_text == "N0M4D's Lighting Tools Mod", "native pause editor uses Lighting Tools branding")
 	check(pause._n0m4d_settings.rows().size() == 7, "native switches, two sliders and lighting editor links")
 	var original_form = pause._n0m4d_settings
 	pause._root.visible = true
@@ -256,6 +257,7 @@ func run() -> void:
 	await lighting_checks(loader)
 	if DisplayServer.get_name() != "headless":
 		await trail_visual_probe(loader)
+		await trail_direction_regression()
 	print("N0M4D TEST RESULT: %d passed, %d failed" % [passed, failed])
 	get_tree().quit(1 if failed else 0)
 
@@ -435,4 +437,76 @@ func trail_visual_probe(loader: Node) -> void:
 	second.save_png("user://data-trails-b.png")
 	check(first.get_data() != second.get_data(), "rendered cable trail positions change over time")
 	stage.queue_free()
+	await get_tree().process_frame
+
+func trail_direction_regression() -> void:
+	# Exercise the real production fragment code at deterministic times, without bloom.
+	var viewport := SubViewport.new()
+	viewport.size = Vector2i(512, 64)
+	viewport.own_world_3d = true
+	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(viewport)
+	var camera := Camera3D.new()
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	camera.keep_aspect = Camera3D.KEEP_WIDTH
+	camera.size = 4.0
+	camera.position.z = 3.0
+	viewport.add_child(camera)
+	camera.current = true
+	var geometry := MeshInstance3D.new()
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = PackedVector3Array([Vector3(-2,-0.2,0),Vector3(2,-0.2,0),Vector3(2,0.2,0),Vector3(-2,0.2,0)])
+	arrays[Mesh.ARRAY_NORMAL] = PackedVector3Array([Vector3.BACK,Vector3.BACK,Vector3.BACK,Vector3.BACK])
+	arrays[Mesh.ARRAY_TEX_UV] = PackedVector2Array([Vector2(0,0),Vector2(0,100),Vector2(1,100),Vector2(1,0)])
+	arrays[Mesh.ARRAY_INDEX] = PackedInt32Array([0,2,1,0,3,2])
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	geometry.mesh = mesh
+	var shader := Shader.new()
+	shader.code = API.LIGHT_SHADER.code.replace("uniform float seed", "uniform float test_time = 0.0;\nuniform float seed").replace("TIME * speed", "test_time * speed")
+	var material := ShaderMaterial.new()
+	material.shader = shader
+	var palette := PackedColorArray()
+	for index in 16:
+		palette.append(Color.RED if index % 2 == 0 else Color.BLUE)
+	material.set_shader_parameter("palette", palette)
+	material.set_shader_parameter("palette_count", 2)
+	material.set_shader_parameter("mode", 7)
+	material.set_shader_parameter("variation", 0.0)
+	material.set_shader_parameter("width", 0.25)
+	material.set_shader_parameter("strength", 0.2)
+	material.set_shader_parameter("test_time", 0.375)
+	geometry.material_override = material
+	viewport.add_child(geometry)
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var image_a := viewport.get_texture().get_image()
+	# Red/odd heads move left; their tails must extend right, not ahead to the left.
+	var red_head := image_a.get_pixel(209,32).r
+	var red_tail := image_a.get_pixel(223,32).r
+	var red_ahead := image_a.get_pixel(204,32).r
+	check(red_head > red_tail and red_tail > red_ahead + 0.05, "rendered left-moving red head leads its fading tail")
+	# Blue/even heads move right; their tails must extend left.
+	var blue_head := image_a.get_pixel(175,32).b
+	var blue_tail := image_a.get_pixel(161,32).b
+	var blue_ahead := image_a.get_pixel(180,32).b
+	check(blue_head > blue_tail and blue_tail > blue_ahead + 0.05, "rendered right-moving blue head leads its fading tail")
+	material.set_shader_parameter("test_time", 0.575)
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var image_b := viewport.get_texture().get_image()
+	check(image_b.get_pixel(183,32).r > image_a.get_pixel(183,32).r + 0.1, "odd-colour head advances left over time")
+	check(image_b.get_pixel(200,32).b > image_a.get_pixel(200,32).b + 0.1, "even-colour head advances right over time")
+	image_a.save_png("user://trail-direction-before-time.png")
+	image_b.save_png("user://trail-direction-after-time.png")
+	var rack_config := preload("res://n0m4d/rack_api.gd").defaults()
+	rack_config.colour_a = "ff0000"
+	rack_config.colour_b = "0000ff"
+	rack_config.palette = ["ff0000", "0000ff"]
+	rack_config.effect = 7
+	var rack_api = preload("res://n0m4d/rack_api.gd")
+	check(rack_api.sample(rack_config,0.64,1.5).r > rack_api.sample(rack_config,0.59,1.5).r, "rack left-moving trail follows behind head")
+	check(rack_api.sample(rack_config,0.36,1.5).b > rack_api.sample(rack_config,0.41,1.5).b, "rack right-moving trail follows behind head")
+	viewport.queue_free()
 	await get_tree().process_frame

@@ -5,10 +5,10 @@ SHORT DESCRIPTION
 Steam-folder mod manager with native menus, plus LED cables, rack lighting, custom palettes and animated data trails. Launch with Steam Play. Supports Steam build 26908361.
 
 MAIN FILE NAME
-N0M4D's CMS Mod Manager - Steam installer - 0.3.0-alpha
+N0M4D's CMS Mod Manager - Steam installer - 0.3.1-alpha
 
 FILE DESCRIPTION
-Windows x64 installer with N0M4D's LED Cables Mod included. Extract the complete ZIP, close the game, then run Install.cmd. Launch normally with Steam Play. Exact Steam build 26908361 required. Downloads verified official GDRE Tools during setup. See the wiki for offline installation, repair, saves and uninstalling.
+Windows x64 installer with N0M4D's Lighting Tools Mod included. Extract the complete ZIP, close the game, then run Install.cmd. Launch normally with Steam Play. Exact Steam build 26908361 required. Downloads verified official GDRE Tools during setup. See the wiki for offline installation, repair, saves and uninstalling.
 
 INSTALLATION METHOD
 Manual download. Do not advertise Vortex/Mod Manager Download support.
@@ -20,4 +20,4 @@ PERMISSIONS
 Use the supplied LICENSE.txt. Do not choose open-source or unrestricted asset reuse permissions. Independent mod/example permissions are limited to the licence's explicit exception.
 
 CHANGELOG
-0.3.0-alpha: Steam-folder installer and repair/uninstall; original Steam integration retained; main-menu manager; independent jacket/emission/animation controls; up to 16 numbered colours; opposing trails and smooth speed variation; multi-cable selection/editor; expanded rack effects; installation and developer wiki.
+0.3.1-alpha: Steam-folder installer and repair/uninstall; original Steam integration retained; main-menu manager; independent jacket/emission/animation controls; up to 16 numbered colours; opposing trails and smooth speed variation; multi-cable selection/editor; expanded rack effects; installation and developer wiki.
