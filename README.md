@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/N0M4Dcode/N0M4Ds-CMS-Mod-Manager/main/ModManager.png" alt="N0M4D's CMS Mod Manager" width="100%">
+</p>
+
 # N0M4D's CMS Mod Manager
 
 ![N0M4D's CMS Mod Manager promotional art](assets/promotional/cms-mod-manager.png)
