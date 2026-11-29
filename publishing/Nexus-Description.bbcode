@@ -1,0 +1,54 @@
+[size=6][b]N0M4D's CMS Mod Manager[/b][/size]
+[size=4]With N0M4D's LED Cables Mod[/size]
+
+Manage mods from the main menu and give your cables and racks their own lighting style. Install into Cable Management Simulator's Steam folder, then launch normally with [b]Steam Play[/b]. No separate launcher is required.
+
+[b]0.3.0-alpha | Windows x64 | Steam build 26908361 only[/b]
+
+[size=5][b]Features[/b][/size]
+[list]
+[*]Main-menu mod manager with enable/disable controls and dependency checks.
+[*]Cable jacket colours without emission, independent steady glow, and animated lighting.
+[*]Numbered palettes with a [b]+ Add colour[/b] button, colour pickers and removable entries. Up to 16 colours.
+[*]Bidirectional data trails: odd colours travel one way, even colours the other. Direction arrows appear above the numbered entries.
+[*]Independent speed variation in each cable-trail direction, plus speed, strength, spacing and trail-length sliders.
+[*]Select several connected cables with [b]Shift + middle-click[/b] or [b]F6[/b], then use [b]F7[/b] to apply one look to the selection.
+[*]Rack LED palettes and 11 lighting modes, including wave, pulse, strobe, rainbow, chase and bidirectional data.
+[*]Retained settings for future cable cuts, per-cable/per-rack saves, and native UI integration.
+[/list]
+
+[size=5][b]Installation[/b][/size]
+[list=1]
+[*]Close the game and use [b]Manual download[/b].
+[*]Extract the complete Steam installer ZIP to a normal folder.
+[*]Run [b]Install.cmd[/b]. The installer locates your Steam game and verifies compatibility. Protected Steam folders may require administrator privileges.
+[*]Wait for installation to finish, then click [b]Play in Steam[/b].
+[*]Open [b]N0M4D's CMS Mod Manager[/b] on the main menu.
+[/list]
+
+Windows PowerShell is required. The installer downloads a pinned, hash-checked official GDRE Tools release and creates the patch from your own installed game. No Godot editor or Node.js is required. Vortex deployment is not implemented.
+
+[size=5][b]Using the lighting editor[/b][/size]
+For a held cable, press Esc and open the LED Cables Mod, then [b]Cable colours & animation[/b]. For connected cables, select with Shift + middle-click/F6 and press F7. Group edits are applied with [b]Apply to selected cables[/b]. Ordinary middle mouse keeps its game behaviour.
+
+Turn steady emission off and animated lighting on for trails over an unlit cable. [b]Next-cut colours & animation[/b] controls future cables separately. Rack controls appear through the native rack LED customisation entry; the normal upgrade is still required.
+
+[size=5][b]Steam, updates and saves[/b][/size]
+The release preserves the game's Steam manager, executable, Steam DLLs and normal save location. The installer backs up the original PCK and existing saves. Native Steam services use the game's existing integration; full achievement, overlay and Cloud behaviour still needs end-to-end playtesting.
+
+If Steam restores the same supported game build, rerun Install.cmd to repair. A genuinely newer game build requires a compatible manager update. Do not bypass the checks or restore an old PCK over a newer game.
+
+Uninstall with [b]N0M4D-Uninstall.cmd[/b] in the game folder. Saves, mod folders and backups are retained. See the wiki for recovery after a game update.
+
+[size=5][b]Limitations[/b][/size]
+This is an exact-build alpha. Trails are cosmetic simulated traffic. Bloom is scene-wide, not per-cable light casting. No arbitrary animation timeline, automatic client classification, or general mod conflict resolver is included. Other PCK-replacing mods require compatibility work. Mods run trusted code. Strobe is optional and produces flashing light.
+
+[size=5][b]Links[/b][/size]
+[url=__GITHUB_REPO_URL__]GitHub repository[/url]
+[url=__GITHUB_RELEASES_URL__]Releases[/url]
+[url=__GITHUB_WIKI_URL__]Installation and mod-development wiki[/url]
+
+[size=5][b]Permissions and credits[/b][/size]
+All rights reserved. Source visible; reuse, repackaging and redistribution require permission except as expressly allowed by the included licence. Independent mods and the example-template exception are documented in the licence.
+
+This download contains no game assets, executable, Steam DLLs or recovered game project. Do not redistribute locally generated PCKs. GDRE Tools is downloaded separately from its official release and retains its own licence. Unofficial project; not endorsed by the game developer, Valve, Godot or GDRE Tools.

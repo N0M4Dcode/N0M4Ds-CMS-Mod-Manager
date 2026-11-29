@@ -1,0 +1,74 @@
+func lighting_checks(loader: Node) -> void:
+	var first := Cable.new()
+	var second := Cable.new()
+	add_child(first)
+	add_child(second)
+	for cable in [first, second]:
+		cable.configure("", "", Color.CYAN, 0.0, 12)
+		cable._material = Cable.new_jacket_material()
+		cable.repaint_display()
+	var config := API.defaults()
+	config.jacket_override = true
+	config.jacket_colour = "ff0000"
+	API.set_settings(first, config)
+	check(first._material.albedo_color.is_equal_approx(Color.RED) and first._material.emission_energy_multiplier == 0.0, "jacket recolour without emission")
+	config.animated = true
+	config.palette = ["ff0000", "0000ff", "00ff00", "ffff00"]
+	API.set_settings(first, config)
+	check(first._material.next_pass is ShaderMaterial and not API.settings(first).enabled, "trails work with steady emission off")
+	check(first._material.next_pass.get_shader_parameter("palette_count") == 4, "four-colour palette reaches shader")
+	var json: Dictionary = JSON.parse_string(JSON.stringify(first.to_save_dict()))
+	API.restore(second, json[API.KEY])
+	check(API.settings(first) == API.settings(second), "all lighting settings survive cable JSON round trip")
+	loader.retain_lighting(config)
+	loader.prepare_cut(second)
+	check(API.settings(second).palette == config.palette and API.settings(second).animated, "new cuts inherit palette and animation")
+	loader.retain_lighting(API.defaults())
+	var saved := ConfigFile.new()
+	saved.load("user://n0m4d.cfg")
+	check(saved.get_value("cut", "lighting").palette == API.defaults().palette, "full next-cut lighting persisted")
+	loader.toggle_selection(first)
+	loader.toggle_selection(second)
+	check(loader.selected_cables().size() == 2, "multiple cables selected without disconnecting")
+	config.strength = 4.5
+	check(loader.apply_selection(config) == 2 and API.settings(second).strength == 4.5, "batch settings apply to both selected cables")
+	loader.toggle_selection(second)
+	config.strength = 2.0
+	loader.apply_selection(config)
+	check(API.settings(second).strength == 4.5, "unselected cable is unchanged")
+	loader.clear_selection()
+	check(not first.has_meta("n0m4d_selected") and loader.selected_cables().is_empty(), "selection clears without saved selection metadata")
+	var editor = load("res://n0m4d/cable_editor.gd").new()
+	add_child(editor)
+	editor.setup(loader, first, false)
+	var identity = editor.form
+	var palette = editor.palette_dialog
+	palette.add_colour()
+	check(API.settings(first).palette.size() == 5 and editor.form == identity, "plus button adds a cable colour without menu reload")
+	check(palette.labels[0].text.begins_with("←") and palette.labels[1].text.begins_with("→") and palette.labels[4].text.begins_with("←"), "odd palette colours point left; even point right")
+	for i in 20:
+		palette.add_colour()
+	check(palette.colours.size() == 16 and palette.add_button.disabled, "palette limit is enforced in UI")
+	palette.rows.get_child(0).get_child(2).pressed.emit()
+	check(palette.colours.size() == 15 and palette.labels[1].text.begins_with("→"), "remove colour renumbers directions")
+	if DisplayServer.get_name() != "headless":
+		palette.popup_centered()
+		await get_tree().create_timer(0.2).timeout
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png("user://numbered-palette.png")
+	editor.queue_free()
+	await get_tree().process_frame
+	loader.set_lighting_enabled(false)
+	check(first._material.next_pass == null, "disable removes animated overlay")
+	loader.set_lighting_enabled(true)
+	check(first._material.next_pass is ShaderMaterial, "enable restores animated overlay")
+	first.set_display_state(Cable.Display.ROUTE_LIT)
+	check(first._material.next_pass == null, "native route cue suppresses custom overlay")
+	for effect in loader.RackAPI.EFFECTS.size():
+		var rack_config: Dictionary = loader.RackAPI.defaults()
+		rack_config.effect = effect
+		var colour: Color = loader.RackAPI.sample(rack_config, 0.25, 0.7)
+		check(is_finite(colour.r) and is_finite(colour.g) and is_finite(colour.b), "expanded rack effect %d is finite" % effect)
+	first.queue_free()
+	second.queue_free()
+	await get_tree().process_frame

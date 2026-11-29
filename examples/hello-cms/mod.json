@@ -1,0 +1,9 @@
+{
+  "id": "example-observer",
+  "name": "Example Cable Observer",
+  "version": "1.0.0",
+  "api": 1,
+  "game_build": "26908361",
+  "enabled": false,
+  "requires": []
+}

@@ -1,0 +1,25 @@
+Copyright (c) 2026 N0M4D. All rights reserved.
+
+This notice covers original N0M4D CMS Mod Manager and LED Cables Mod code and
+documentation only. Source is provided for inspection, not under an open-source licence.
+
+You may download and run the official distribution for personal use with a legally
+obtained copy of Cable Management Simulator. You may make the local copies and
+local game-file transformations required by its installer and keep personal backups.
+This permission does not grant rights in Cable Management Simulator or third-party tools.
+
+Except for those permissions, copying, modification, reuse, redistribution, repackaging,
+mirroring, commercial use or incorporation of the original manager/mod code into
+another project requires N0M4D's prior permission. No rights in trademarks are granted.
+
+EXAMPLE MOD EXCEPTION: You may use, modify and distribute the files in examples/hello-cms
+as the basis of your own independent mods, including commercially. This exception
+does not apply to package/payload or other manager/LED implementation files.
+You retain the rights in your independently authored mods; using this API does not
+transfer ownership to N0M4D.
+
+Game assets, game code, minimal patch matching context, Steam components, Godot and
+GDRE Tools remain subject to their respective owners' terms. They are not relicensed
+by this notice. Do not distribute locally generated game PCKs or recovered game files.
+
+The software is provided as-is, without warranty, to the extent permitted by law.

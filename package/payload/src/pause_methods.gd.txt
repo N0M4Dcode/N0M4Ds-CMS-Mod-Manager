@@ -1,0 +1,91 @@
+
+var _n0m4d_form: Control
+var _n0m4d_settings: SettingsSheet
+
+func _n0m4d_close() -> void:
+	if is_instance_valid(_n0m4d_form):
+		_n0m4d_form.queue_free()
+	_n0m4d_form = null
+	if _sheet != null:
+		_sheet.visible = true
+	_fresh_sheet()
+
+func _n0m4d_open() -> void:
+	var loader = get_node_or_null("/root/N0M4D")
+	if loader == null or is_instance_valid(_n0m4d_form):
+		return
+	if not loader.lighting_enabled:
+		loader.open_manager()
+		return
+	var interactor = get_tree().get_first_node_in_group(&"interactor")
+	var cable = interactor.get_held_cable() if interactor != null else null
+	var cutter = get_tree().get_first_node_in_group(&"cut_controller")
+	if cutter != null and cutter.is_active():
+		cable = cutter.get("_cable")
+	_n0m4d_form = Control.new()
+	_n0m4d_form.name = "N0M4DForm"
+	_n0m4d_form.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_root.add_child(_n0m4d_form)
+	_sheet.visible = false
+	var form := SettingsSheet.new()
+	_n0m4d_settings = form
+	var scroll := SettingsSheet.scroll_well(_n0m4d_form, form)
+	form.title_text = "N0M4D's LED Cables Mod"
+	form.begin("CABLE EMISSION", "LIVE CONTROLS")
+	var config: Dictionary = loader.CableAPI.settings(cable) if is_instance_valid(cable) else loader.defaults.duplicate()
+	var toggle := form.add_switch("Cable emission", "Hold a cable or pause during a pull." if not is_instance_valid(cable) else "")
+	toggle.name = "CableToggle"
+	toggle.disabled = not is_instance_valid(cable)
+	var toggle_row = form.rows().back()
+	toggle_row.ticked = config.enabled if is_instance_valid(cable) else false
+	toggle.pressed.connect(func():
+		if is_instance_valid(cable):
+			var current: Dictionary = loader.CableAPI.settings(cable)
+			loader.CableAPI.set_emission(cable, not current.enabled, current.strength)
+			toggle_row.ticked = not current.enabled
+			toggle_row.queue_redraw())
+	var strength := form.add_level("Strength", 0.0, 8.0, 0.05)
+	strength.name = "CableStrength"
+	strength.set_meta("n0m4d_decimal", true)
+	strength.editable = is_instance_valid(cable)
+	strength.value = config.strength
+	var strength_row = form.rows().back()
+	strength_row.figure_text = "%.2fx" % strength.value
+	strength.value_changed.connect(func(value: float):
+		if is_instance_valid(cable):
+			loader.CableAPI.set_emission(cable, loader.CableAPI.settings(cable).enabled, value)
+		strength_row.figure_text = "%.2fx" % value
+		strength_row.queue_redraw())
+	var next := form.add_switch("Next cuts", "")
+	next.name = "NextCutsToggle"
+	var next_row = form.rows().back()
+	next_row.ticked = loader.defaults.enabled
+	next.pressed.connect(func():
+		loader.retain_defaults(not loader.defaults.enabled, loader.defaults.strength)
+		next_row.ticked = loader.defaults.enabled
+		next_row.queue_redraw())
+	var default_strength := form.add_level("Cut strength", 0.0, 8.0, 0.05)
+	default_strength.name = "CutStrength"
+	default_strength.set_meta("n0m4d_decimal", true)
+	default_strength.value = loader.defaults.strength
+	var default_row = form.rows().back()
+	default_row.figure_text = "%.2fx" % default_strength.value
+	default_strength.value_changed.connect(func(value: float):
+		loader.retain_defaults(loader.defaults.enabled, value)
+		default_row.figure_text = "%.2fx" % value
+		default_row.queue_redraw())
+	form.add_line("Cable colours & animation", "Palette / trails").pressed.connect(func():
+		var editor = load("res://n0m4d/cable_editor.gd").new()
+		add_child(editor)
+		editor.setup(loader, cable, false))
+	form.add_line("Next-cut colours & animation", "Retained settings").pressed.connect(func():
+		var editor = load("res://n0m4d/cable_editor.gd").new()
+		add_child(editor)
+		editor.setup(loader, null, true))
+	form.add_line("Back", "ESC").pressed.connect(_n0m4d_close)
+	form.finish()
+	form.draw_at_menu_scale()
+	SettingsSheet.set_well_air(scroll, get_viewport().get_visible_rect().size, 0.8)
+	_n0m4d_form.resized.connect(func():
+		form.draw_at_menu_scale()
+		SettingsSheet.set_well_air(scroll, get_viewport().get_visible_rect().size, 0.8))

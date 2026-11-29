@@ -1,0 +1,125 @@
+[
+  {
+    "file": "scripts/world/cable.gd",
+    "operations": [
+      {
+        "kind": "replace",
+        "before": "func to_save_dict() -> Dictionary:",
+        "after": "func to_save_dict() -> Dictionary:",
+        "count": 1
+      },
+      {
+        "kind": "replace",
+        "before": "\treturn row\n",
+        "after": "\trow[\"n0m4d_emission_v1\"] = get_meta(\"n0m4d_emission_v1\", {\"enabled\": false, \"strength\": 1.0})\n\treturn row\n",
+        "count": 1
+      },
+      {
+        "kind": "replace",
+        "before": "\tvar boot_shown: Color = _material.albedo_color",
+        "after": "\tload(\"res://n0m4d/cable_api.gd\").apply(self)\n\tvar boot_shown: Color = _material.albedo_color",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "file": "scripts/world/room_generator.gd",
+    "operations": [
+      {
+        "kind": "replace",
+        "before": "\t\tcable.set_age(float(data.get(\"age\", 0.0)))",
+        "after": "\t\tcable.set_age(float(data.get(\"age\", 0.0)))\n\t\tload(\"res://n0m4d/cable_api.gd\").restore(cable, data.get(\"n0m4d_emission_v1\", {}))",
+        "count": 1
+      },
+      {
+        "kind": "replace",
+        "before": "\t\t\"cables\": rows,",
+        "after": "\t\t\"cables\": rows,\n\t\t\"n0m4d_rack_leds_v1\": load(\"res://n0m4d/rack_api.gd\").serialise(get_tree()),",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "file": "scripts/player/cut_controller.gd",
+    "operations": [
+      {
+        "kind": "replace",
+        "before": "\tholder.add_child(cable)",
+        "count": 2,
+        "after": "\tholder.add_child(cable)\n\tif get_node_or_null(\"/root/N0M4D\") != null:\n\t\tget_node(\"/root/N0M4D\").prepare_cut(cable)"
+      }
+    ]
+  },
+  {
+    "file": "scripts/ui/pause_menu.gd",
+    "operations": [
+      {
+        "kind": "replace",
+        "before": "\t_sheet.set_rows(rows)",
+        "after": "\tvar mod_row = MenuSheetRow.new(\"N0M4D MODS\", \"\")\n\tmod_row.chosen.connect(_n0m4d_open)\n\trows.insert(4, mod_row)\n\t_sheet.set_rows(rows)",
+        "count": 1
+      },
+      {
+        "kind": "append",
+        "text": "\nvar _n0m4d_form: Control\nvar _n0m4d_settings: SettingsSheet\n\nfunc _n0m4d_close() -> void:\n\tif is_instance_valid(_n0m4d_form):\n\t\t_n0m4d_form.queue_free()\n\t_n0m4d_form = null\n\tif _sheet != null:\n\t\t_sheet.visible = true\n\t_fresh_sheet()\n\nfunc _n0m4d_open() -> void:\n\tvar loader = get_node_or_null(\"/root/N0M4D\")\n\tif loader == null or is_instance_valid(_n0m4d_form):\n\t\treturn\n\tif not loader.lighting_enabled:\n\t\tloader.open_manager()\n\t\treturn\n\tvar interactor = get_tree().get_first_node_in_group(&\"interactor\")\n\tvar cable = interactor.get_held_cable() if interactor != null else null\n\tvar cutter = get_tree().get_first_node_in_group(&\"cut_controller\")\n\tif cutter != null and cutter.is_active():\n\t\tcable = cutter.get(\"_cable\")\n\t_n0m4d_form = Control.new()\n\t_n0m4d_form.name = \"N0M4DForm\"\n\t_n0m4d_form.set_anchors_preset(Control.PRESET_FULL_RECT)\n\t_root.add_child(_n0m4d_form)\n\t_sheet.visible = false\n\tvar form := SettingsSheet.new()\n\t_n0m4d_settings = form\n\tvar scroll := SettingsSheet.scroll_well(_n0m4d_form, form)\n\tform.title_text = \"N0M4D's LED Cables Mod\"\n\tform.begin(\"CABLE EMISSION\", \"LIVE CONTROLS\")\n\tvar config: Dictionary = loader.CableAPI.settings(cable) if is_instance_valid(cable) else loader.defaults.duplicate()\n\tvar toggle := form.add_switch(\"Cable emission\", \"Hold a cable or pause during a pull.\" if not is_instance_valid(cable) else \"\")\n\ttoggle.name = \"CableToggle\"\n\ttoggle.disabled = not is_instance_valid(cable)\n\tvar toggle_row = form.rows().back()\n\ttoggle_row.ticked = config.enabled if is_instance_valid(cable) else false\n\ttoggle.pressed.connect(func():\n\t\tif is_instance_valid(cable):\n\t\t\tvar current: Dictionary = loader.CableAPI.settings(cable)\n\t\t\tloader.CableAPI.set_emission(cable, not current.enabled, current.strength)\n\t\t\ttoggle_row.ticked = not current.enabled\n\t\t\ttoggle_row.queue_redraw())\n\tvar strength := form.add_level(\"Strength\", 0.0, 8.0, 0.05)\n\tstrength.name = \"CableStrength\"\n\tstrength.set_meta(\"n0m4d_decimal\", true)\n\tstrength.editable = is_instance_valid(cable)\n\tstrength.value = config.strength\n\tvar strength_row = form.rows().back()\n\tstrength_row.figure_text = \"%.2fx\" % strength.value\n\tstrength.value_changed.connect(func(value: float):\n\t\tif is_instance_valid(cable):\n\t\t\tloader.CableAPI.set_emission(cable, loader.CableAPI.settings(cable).enabled, value)\n\t\tstrength_row.figure_text = \"%.2fx\" % value\n\t\tstrength_row.queue_redraw())\n\tvar next := form.add_switch(\"Next cuts\", \"\")\n\tnext.name = \"NextCutsToggle\"\n\tvar next_row = form.rows().back()\n\tnext_row.ticked = loader.defaults.enabled\n\tnext.pressed.connect(func():\n\t\tloader.retain_defaults(not loader.defaults.enabled, loader.defaults.strength)\n\t\tnext_row.ticked = loader.defaults.enabled\n\t\tnext_row.queue_redraw())\n\tvar default_strength := form.add_level(\"Cut strength\", 0.0, 8.0, 0.05)\n\tdefault_strength.name = \"CutStrength\"\n\tdefault_strength.set_meta(\"n0m4d_decimal\", true)\n\tdefault_strength.value = loader.defaults.strength\n\tvar default_row = form.rows().back()\n\tdefault_row.figure_text = \"%.2fx\" % default_strength.value\n\tdefault_strength.value_changed.connect(func(value: float):\n\t\tloader.retain_defaults(loader.defaults.enabled, value)\n\t\tdefault_row.figure_text = \"%.2fx\" % value\n\t\tdefault_row.queue_redraw())\n\tform.add_line(\"Cable colours & animation\", \"Palette / trails\").pressed.connect(func():\n\t\tvar editor = load(\"res://n0m4d/cable_editor.gd\").new()\n\t\tadd_child(editor)\n\t\teditor.setup(loader, cable, false))\n\tform.add_line(\"Next-cut colours & animation\", \"Retained settings\").pressed.connect(func():\n\t\tvar editor = load(\"res://n0m4d/cable_editor.gd\").new()\n\t\tadd_child(editor)\n\t\teditor.setup(loader, null, true))\n\tform.add_line(\"Back\", \"ESC\").pressed.connect(_n0m4d_close)\n\tform.finish()\n\tform.draw_at_menu_scale()\n\tSettingsSheet.set_well_air(scroll, get_viewport().get_visible_rect().size, 0.8)\n\t_n0m4d_form.resized.connect(func():\n\t\tform.draw_at_menu_scale()\n\t\tSettingsSheet.set_well_air(scroll, get_viewport().get_visible_rect().size, 0.8))\n"
+      },
+      {
+        "kind": "replace",
+        "before": "func close() -> void :",
+        "after": "func close() -> void :\n\tif is_instance_valid(_n0m4d_form):\n\t\t_n0m4d_close()\n\t\treturn\n\tif _sheet != null:\n\t\t_sheet.pop_to_root()",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "file": "scripts/ui/main_menu.gd",
+    "operations": [
+      {
+        "kind": "replace",
+        "before": "\t_sheet_rows = rows",
+        "after": "\tvar mod_row = MenuSheetRow.new(\"N0M4D's CMS Mod Manager\", \"\")\n\tmod_row.chosen.connect(func():\n\t\tmod_row.clear_tick()\n\t\tget_node(\"/root/N0M4D\").open_manager())\n\trows.insert(rows.size() - 1, mod_row)\n\t_sheet_rows = rows",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "file": "scripts/ui/settings_sheet.gd",
+    "operations": [
+      {
+        "kind": "replace",
+        "before": "\"%d\" % int(round(live.value)), HORIZONTAL_ALIGNMENT_RIGHT,",
+        "after": "(\"%.2fx\" % live.value if live.has_meta(\"n0m4d_decimal\") else \"%d\" % int(round(live.value))), HORIZONTAL_ALIGNMENT_RIGHT,",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "file": "scripts/world/rack_customise_view.gd",
+    "operations": [
+      {
+        "kind": "replace",
+        "before": "\tvar page_wanted: int = wanted",
+        "after": "\tvar page_wanted: int = wanted\n\tvar mod_loader = get_node_or_null(\"/root/N0M4D\")\n\tif page_wanted == int(Page.LEDS) and mod_loader != null and mod_loader.lighting_enabled:\n\t\t_page = page_wanted\n\t\tmod_loader.open_rack_editor(self)\n\t\treturn true",
+        "count": 1
+      },
+      {
+        "kind": "replace",
+        "before": "func _input(event: InputEvent) -> void :",
+        "after": "func _input(event: InputEvent) -> void :\n\tif get_node_or_null(\"N0M4DRackEditor\") != null:\n\t\treturn",
+        "count": 1
+      },
+      {
+        "kind": "replace",
+        "before": "func _unhandled_input(event: InputEvent) -> void :",
+        "after": "func _unhandled_input(event: InputEvent) -> void :\n\tif get_node_or_null(\"N0M4DRackEditor\") != null:\n\t\treturn",
+        "count": 1
+      },
+      {
+        "kind": "replace",
+        "before": "func close_view() -> bool:",
+        "after": "func close_view() -> bool:\n\tvar mod_editor = get_node_or_null(\"N0M4DRackEditor\")\n\tif mod_editor != null:\n\t\tmod_editor.close()",
+        "count": 1
+      }
+    ]
+  }
+]
