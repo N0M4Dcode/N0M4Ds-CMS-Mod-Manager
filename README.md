@@ -22,9 +22,21 @@ Install once, then launch with **Steam → Play**. The installer prepares a patc
 
 Included in the manager's Steam installer. The current lighting implementation is bundled into the locally patched game PCK; its external mod folder is an activation entrypoint, **not a standalone lighting package**. Stable mod ID: `n0m4d-led-cables`. Version 0.3.0-alpha called it “N0M4D's LED Cables Mod”; 0.3.1-alpha adopts the Lighting Tools name without changing saved IDs.
 
-[Lighting Tools guide](https://github.com/N0M4Dcode/N0M4Ds-CMS-Mod-Manager/wiki/N0M4D%27s-Lighting-Tools-Mod) · [Installation wiki](https://github.com/N0M4Dcode/N0M4Ds-CMS-Mod-Manager/wiki/Installation) · [Showcase video](https://youtu.be/8BlipIV8eu0) · [Releases](https://github.com/N0M4Dcode/N0M4Ds-CMS-Mod-Manager/releases)
+[Lighting Tools guide](https://github.com/N0M4Dcode/N0M4Ds-CMS-Mod-Manager/wiki/N0M4D%27s-Lighting-Tools-Mod) · [Installation wiki](https://github.com/N0M4Dcode/N0M4Ds-CMS-Mod-Manager/wiki/Installation) · [Releases](https://github.com/N0M4Dcode/N0M4Ds-CMS-Mod-Manager/releases)
 
-The existing showcase predates the 0.3.1 trail-direction correction. It demonstrates the mod, not proof of every current feature or a new recording.
+## Latest Video Showcase — v0.3.1-alpha
+
+<p align="center">
+  <a href="https://youtu.be/P6PezSJQWNM">
+    <img src="https://img.youtube.com/vi/P6PezSJQWNM/maxresdefault.jpg" alt="N0M4D's CMS Mod Manager and Lighting Tools Mod v0.3.1-alpha Showcase" width="80%">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/P6PezSJQWNM">▶ Watch the latest showcase on YouTube</a>
+</p>
+
+Explore N0M4D's CMS Mod Manager and Lighting Tools Mod in the latest v0.3.1-alpha showcase.
 
 ## Features
 
